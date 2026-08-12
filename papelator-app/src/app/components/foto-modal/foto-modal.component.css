@@ -1,0 +1,32 @@
+.foto-modal-ov {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 10, 30, 0.88);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.foto-modal-ov.show {
+  display: flex;
+}
+.foto-modal-ov img {
+  max-width: 100%;
+  max-height: 88vh;
+  border-radius: 4px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+.foto-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 16pt;
+  cursor: pointer;
+  color: var(--azul);
+}

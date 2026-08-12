@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navbar-h: 64px;
+  --azul: #003087;
+  --azulh: #001f5e;
+  --amarillo: #ffd060;
+  --celeste: #dce8ff;
+  --row-borde: #c0d0e8;
+  --lbl-bg: #eef3fb;
+  --bg: #e8eef8;
+  --text: #111;
+  --muted: #555;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  background: var(--bg);
+  padding-bottom: 80px;
+}
+
+/* Zona de medición oculta usada por el paginador de PDF */
+#mz {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 710px;
+  visibility: hidden;
+  pointer-events: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+}

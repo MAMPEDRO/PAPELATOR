@@ -1,0 +1,32 @@
+<div class="firma-section">
+  <div class="firma-grid">
+    <div class="firma-col">
+      <h4>Firmado por – Agente en Prácticas</h4>
+      <input
+        type="text"
+        placeholder="Nombre completo y número de agente"
+        [value]="formData.firmaAgenteNombre()"
+        (input)="formData.firmaAgenteNombre.set($any($event.target).value)"
+      />
+      <div class="canvas-wrap">
+        <canvas #canvasAgente class="firma-canvas" width="600" height="160"></canvas>
+        <button class="btn-clear-sig" (click)="clearAgente()">✕ Borrar</button>
+      </div>
+      <div class="sig-hint">Firma a mano alzada con dedo o lápiz táctil</div>
+    </div>
+    <div class="firma-col">
+      <h4>Visto Bueno – Oficial Tutor</h4>
+      <input
+        type="text"
+        placeholder="Nombre y número del tutor"
+        [value]="formData.firmaTutorNombre()"
+        (input)="formData.firmaTutorNombre.set($any($event.target).value)"
+      />
+      <div class="canvas-wrap">
+        <canvas #canvasTutor class="firma-canvas" width="600" height="160"></canvas>
+        <button class="btn-clear-sig" (click)="clearTutor()">✕ Borrar</button>
+      </div>
+      <div class="sig-hint">Firma a mano alzada con dedo o lápiz táctil</div>
+    </div>
+  </div>
+</div>

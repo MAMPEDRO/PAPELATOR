@@ -1,0 +1,33 @@
+<section class="hero">
+  <img src="/escudo.jpg" alt="Escudo Policía Local" class="hero-escudo" width="96" height="96" />
+  <h1>Papelator</h1>
+  <p class="hero-subtitle">
+    La hoja de servicios digital de la Policía Local de Alhaurín de la Torre. Rellena, firma y
+    exporta tus servicios diarios en un par de clics, desde cualquier dispositivo.
+  </p>
+  <div class="hero-actions">
+    <a routerLink="/hoja-servicios" class="btn-primary">Abrir Hoja de Servicios →</a>
+    <a href="#modulos" class="btn-ghost">Ver todos los módulos</a>
+  </div>
+</section>
+
+<section id="modulos" class="modulos">
+  <h2>Todo el sistema, en un solo sitio</h2>
+  <p class="modulos-subtitle">
+    Papelator se construye módulo a módulo. Estos son los que ya están disponibles y los que
+    llegarán próximamente.
+  </p>
+
+  <div class="grid">
+    @for (m of modulos; track m.path) {
+      <a [routerLink]="m.path" class="card" [class.disponible]="m.disponible">
+        <div class="card-icon">{{ m.icono }}</div>
+        <span class="badge" [class.badge-ok]="m.disponible">{{
+          m.disponible ? 'Disponible' : 'Próximamente'
+        }}</span>
+        <h3>{{ m.titulo }}</h3>
+        <p>{{ m.descripcion }}</p>
+      </a>
+    }
+  </div>
+</section>

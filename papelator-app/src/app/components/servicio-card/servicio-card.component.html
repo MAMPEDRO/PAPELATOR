@@ -1,0 +1,109 @@
+<div class="sv-card">
+  <div class="sv-head">
+    <div class="sv-num">{{ numero() }}</div>
+    <div class="sv-col">
+      <label>Hora Inicio</label>
+      <input type="time" [value]="servicio().inicio" (input)="onField('inicio', $event)" />
+    </div>
+    <div class="sv-col">
+      <label>Hora Final</label>
+      <input type="time" [value]="servicio().final" (input)="onField('final', $event)" />
+    </div>
+    <div class="sv-col agentes">
+      <label>Agentes con los que se realiza</label>
+      <input
+        type="text"
+        placeholder="Nombres / indicativos"
+        [value]="servicio().agentes"
+        (input)="onField('agentes', $event)"
+      />
+    </div>
+    <button class="btn-del" title="Eliminar servicio" (click)="eliminar()">✕</button>
+  </div>
+
+  <div class="sv-row lugar">
+    <div class="sv-lbl">Lugar /<br />Localiz.</div>
+    <div class="sv-inp">
+      <input
+        type="text"
+        placeholder="Dirección o zona del servicio"
+        [value]="servicio().lugar"
+        (input)="onField('lugar', $event)"
+      />
+    </div>
+  </div>
+
+  <div class="sv-row">
+    <div class="sv-lbl">Servicio</div>
+    <div class="sv-inp">
+      <textarea
+        rows="2"
+        placeholder="Descripción del servicio realizado…"
+        [autoResize]="servicio().servicio"
+        [value]="servicio().servicio"
+        (input)="onField('servicio', $event)"
+      ></textarea>
+      @if (micSupported) {
+        <button
+          class="mic-btn"
+          [class.listening]="listening().servicio"
+          (click)="toggleMic('servicio')"
+        >
+          {{ listening().servicio ? '⏹️' : '🎤' }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="sv-row">
+    <div class="sv-lbl">Resultado</div>
+    <div class="sv-inp">
+      <textarea
+        rows="4"
+        placeholder="Resultado, actuaciones y diligencias practicadas…"
+        [autoResize]="servicio().resultado"
+        [value]="servicio().resultado"
+        (input)="onField('resultado', $event)"
+      ></textarea>
+      @if (micSupported) {
+        <button
+          class="mic-btn"
+          [class.listening]="listening().resultado"
+          (click)="toggleMic('resultado')"
+        >
+          {{ listening().resultado ? '⏹️' : '🎤' }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="sv-row">
+    <div class="sv-lbl">Fotografías</div>
+    <div class="sv-fotos-wrap">
+      <div class="sv-fotos-grid">
+        @for (foto of servicio().fotos; track $index) {
+          <div class="foto-thumb">
+            <img [src]="foto" [alt]="'Foto ' + ($index + 1)" (click)="verFoto(foto)" />
+            <button
+              type="button"
+              class="foto-del"
+              title="Eliminar foto"
+              (click)="eliminarFoto($index)"
+            >
+              ✕
+            </button>
+          </div>
+        }
+      </div>
+      <button type="button" class="sv-foto-add" (click)="fotoInput.click()">📷 Añadir foto</button>
+      <input
+        #fotoInput
+        type="file"
+        accept="image/*"
+        multiple
+        class="hidden"
+        (change)="onFotosSeleccionadas($event)"
+      />
+    </div>
+  </div>
+</div>
