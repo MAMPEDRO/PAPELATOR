@@ -1,0 +1,80 @@
+:host {
+  display: block;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  min-height: calc(100vh - var(--navbar-h, 64px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f4f7fd 0%, #eef3fb 100%);
+  padding: 40px 20px;
+}
+
+.card {
+  max-width: 480px;
+  width: 100%;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 48, 135, 0.1);
+  padding: 48px 36px;
+  text-align: center;
+}
+
+.icon {
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-block;
+  background: #fff3d9;
+  color: #a86a00;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--azul);
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 28px;
+}
+
+.btn-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--azul);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  transition:
+    transform 0.15s,
+    opacity 0.15s;
+}
+.btn-inicio:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}

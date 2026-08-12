@@ -1,0 +1,135 @@
+.editor-page {
+  max-width: 760px;
+  margin: 20px auto;
+  background: white;
+  border: 1px solid #bbb;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 22px 24px 28px;
+}
+
+.ordenes-card {
+  border: 1.8px solid var(--azul);
+  border-radius: 3px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.ordenes-head {
+  background: var(--azul);
+  color: white;
+  padding: 7px 10px;
+  font-size: 8.5pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.ordenes-body {
+  padding: 6px 8px;
+  background: white;
+}
+.ordenes-body textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 10.5pt;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: transparent;
+  padding: 4px 3px;
+  resize: none;
+  line-height: 1.6;
+  overflow: hidden;
+  min-height: 70px;
+}
+.ordenes-body textarea:focus {
+  background: #f5f8ff;
+  border-radius: 3px;
+}
+
+.add-sv-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  background: none;
+  border: 2px dashed #6a8ec8;
+  border-radius: 5px;
+  color: var(--azul);
+  font-size: 11pt;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.add-sv-btn:hover {
+  background: #eef3ff;
+  border-color: var(--azul);
+}
+
+.pie-card {
+  border: 1.8px solid var(--azul);
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+.pie-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1.2px solid var(--row-borde);
+}
+.pie-row:last-child {
+  border-bottom: none;
+}
+.pie-lbl {
+  min-width: 102px;
+  max-width: 102px;
+  padding: 6px 8px;
+  font-size: 8pt;
+  font-weight: bold;
+  color: var(--azul);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-right: 1.8px solid var(--azul);
+  background: var(--lbl-bg);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pie-inp {
+  flex: 1;
+  padding: 4px 8px;
+}
+.pie-inp textarea,
+.pie-inp input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 10.5pt;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: transparent;
+  padding: 4px 3px;
+  resize: none;
+  line-height: 1.6;
+  overflow: hidden;
+}
+.pie-inp textarea:focus,
+.pie-inp input:focus {
+  background: #f5f8ff;
+  border-radius: 3px;
+}
+
+#mz {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 710px;
+  visibility: hidden;
+  pointer-events: none;
+}

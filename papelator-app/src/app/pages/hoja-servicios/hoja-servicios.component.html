@@ -1,0 +1,54 @@
+<app-toolbar
+  (addServicio)="onAddServicio()"
+  (guardarSesion)="onGuardarSesion()"
+  (cargarSesion)="onCargarSesion($event)"
+  (exportarPdf)="onExportarPdf()"
+  (limpiar)="onLimpiar()"
+></app-toolbar>
+
+<app-foto-modal></app-foto-modal>
+<app-loading-modal></app-loading-modal>
+
+<div class="editor-page">
+  <app-cabecera></app-cabecera>
+
+  <div class="ordenes-card">
+    <div class="ordenes-head">Ordenes del dia, comunicados, incidencias:</div>
+    <div class="ordenes-body">
+      <textarea
+        rows="4"
+        placeholder="Ordenes generales del servicio, comunicados e incidencias previas al inicio del turno..."
+        [autoResize]="formData.ordenes()"
+        [value]="formData.ordenes()"
+        (input)="formData.ordenes.set($any($event.target).value)"
+      ></textarea>
+    </div>
+  </div>
+
+  <div id="sv-wrap">
+    @for (servicio of formData.servicios(); track $index) {
+      <app-servicio-card [index]="$index"></app-servicio-card>
+    }
+  </div>
+
+  <button class="add-sv-btn" (click)="onAddServicio()">＋ Añadir Servicio</button>
+
+  <div class="pie-card" style="margin-bottom:14px;">
+    <div class="pie-row">
+      <div class="pie-lbl">Incidencias</div>
+      <div class="pie-inp">
+        <textarea
+          rows="3"
+          placeholder="Describir cualquier incidencia relevante…"
+          [autoResize]="formData.incidencias()"
+          [value]="formData.incidencias()"
+          (input)="formData.incidencias.set($any($event.target).value)"
+        ></textarea>
+      </div>
+    </div>
+  </div>
+
+  <app-firmas></app-firmas>
+</div>
+
+<div id="mz"></div>

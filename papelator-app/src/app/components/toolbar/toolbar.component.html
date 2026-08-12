@@ -1,0 +1,12 @@
+<div class="toolbar">
+  <span class="tb-title">📋 Policía Local · Alhaurín de la Torre</span>
+  <span class="saved-msg" [class.show]="ui.savedMsgVisible()">✔ Guardado</span>
+
+  <button class="btn btn-add" (click)="addServicio.emit()">＋ Añadir Servicio</button>
+  <button class="btn btn-save" (click)="guardarSesion.emit()">💾 Guardar sesión</button>
+  <button class="btn btn-load" (click)="fileInput.click()">📂 Cargar sesión</button>
+  <button class="btn btn-pdf" (click)="exportarPdf.emit()">📄 Exportar PDF</button>
+  <button class="btn btn-clear" (click)="limpiar.emit()">🗑️ Limpiar</button>
+
+  <input #fileInput type="file" accept=".json" class="hidden" (change)="onFileChange($event)" />
+</div>

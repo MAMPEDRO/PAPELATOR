@@ -1,0 +1,61 @@
+<div class="cabecera">
+  <div class="cab-logo">
+    <img src="/escudo.jpg" alt="Escudo" width="72" height="72" />
+    <div class="cab-nombre">Policía Local<br />Alhaurín de la Torre</div>
+  </div>
+  <div class="cab-fields">
+    <div class="cab-tr">
+      <span class="cab-lbl">Fecha:</span>
+      <span class="cab-val">
+        <input
+          class="cab-inp"
+          id="hdr-fecha"
+          type="date"
+          [value]="formData.fecha()"
+          (input)="formData.fecha.set($any($event.target).value)"
+        />
+      </span>
+      <span class="cab-lbl" style="padding-left:10px;">Turno:</span>
+      <span class="cab-val">
+        <input
+          class="cab-inp"
+          id="hdr-turno"
+          type="text"
+          placeholder="Mañana / Tarde / Noche"
+          [value]="formData.turno()"
+          (input)="formData.turno.set($any($event.target).value)"
+        />
+      </span>
+    </div>
+    <div class="cab-tr">
+      <span class="cab-lbl">Indicativo:</span>
+      <span class="cab-val">
+        <input
+          class="cab-inp"
+          id="hdr-indicativo"
+          type="text"
+          placeholder="—"
+          [value]="formData.indicativo()"
+          (input)="formData.indicativo.set($any($event.target).value)"
+        />
+      </span>
+      <span class="cab-lbl" style="padding-left:10px;">Oficial Tutor:</span>
+      <span class="cab-val">
+        <input
+          class="cab-inp"
+          id="hdr-tutor"
+          type="text"
+          placeholder="—"
+          [value]="formData.tutor()"
+          (input)="formData.tutor.set($any($event.target).value)"
+        />
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="titulo">Hoja de Servicios Diarios de Agentes en Prácticas</div>
+<div class="subtitulo">
+  El Agente en prácticas que suscribe da parte a Vd. que en el día de la fecha y durante el
+  servicio asignado ha realizado los siguientes servicios:
+</div>

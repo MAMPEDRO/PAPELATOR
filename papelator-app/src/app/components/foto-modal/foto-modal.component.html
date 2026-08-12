@@ -1,0 +1,10 @@
+<div
+  class="foto-modal-ov"
+  [class.show]="ui.fotoModalSrc()"
+  (click)="cerrar($event)"
+>
+  <button class="foto-modal-close" (click)="cerrar($event)">✕</button>
+  @if (ui.fotoModalSrc(); as src) {
+    <img [src]="src" alt="" />
+  }
+</div>

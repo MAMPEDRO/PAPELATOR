@@ -1,0 +1,36 @@
+<header class="navbar">
+  <div class="navbar-inner">
+    <a routerLink="/" class="brand" (click)="cerrarMenu()">
+      <img src="/escudo.jpg" alt="" width="32" height="32" />
+      <span>Papelator</span>
+    </a>
+
+    <nav class="links links-desktop">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+      }
+    </nav>
+
+    <button
+      class="menu-btn"
+      type="button"
+      [attr.aria-expanded]="menuAbierto()"
+      aria-label="Abrir menú"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  @if (menuAbierto()) {
+    <nav class="links links-mobile">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" (click)="cerrarMenu()">{{
+          link.label
+        }}</a>
+      }
+    </nav>
+  }
+</header>
